@@ -10,11 +10,22 @@ pipeline {
             }
         }
 
-        stage('Deploy Application') {
+        stage('Build Image') {
+            steps {
+                sh 'docker build -t devops-project-2 .'
+            }
+        }
+
+        stage('Deploy Container') {
             steps {
                 sh '''
-                docker compose down || true
-                docker compose up -d --build
+                docker stop project2-web || true
+                docker rm project2-web || true
+
+                docker run -d \
+                  --name project2-web \
+                  -p 8083:80 \
+                  devops-project-2
                 '''
             }
         }
