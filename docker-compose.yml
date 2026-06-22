@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    container_name: project2-web
+    ports:
+      - "8083:80"
+
+  database:
+    image: mysql:8.0
+    container_name: project2-db
+    environment:
+      MYSQL_ROOT_PASSWORD: password123
+      MYSQL_DATABASE: devopsdb
